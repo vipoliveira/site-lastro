@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lastro: pesquisa profunda verificável (demonstração)</title>
+  <meta name="description" content="Demonstração estática do Lastro: pesquisa com citações conferidas no documento original. Acervo fictício.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0f5e4a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f5e4a'/%3E%3Cpath d='M11 7v18h11' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="button button-primary skip-link">Ir para o conteúdo</a>
+
+  <aside class="demo-banner" aria-label="Aviso de demonstração">
+    <div class="container">
+      <strong>Modo Demonstração — Acervo Fictício (preview estático)</strong>
+      <span>Fontes, números e instituições são inventados. Não use para decidir nada.</span>
+    </div>
+  </aside>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a href="#pesquisar" class="brand">Lastro</a>
+      <nav aria-label="Principal">
+        <a href="#pesquisar" data-nav="pesquisar" aria-current="page">Pesquisar</a>
+        <a href="#planos" data-nav="planos">Planos</a>
+        <a href="#indique" data-nav="indique">Indique e Ganhe</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container" tabindex="-1">
+    <noscript>
+      <p class="notice notice-danger">Esta demonstração precisa de JavaScript para montar os relatórios.</p>
+    </noscript>
+
+    <!-- Pesquisar -->
+    <div id="view-pesquisar" data-view>
+      <section id="stage-form" aria-labelledby="home-title">
+        <h1 id="home-title" tabindex="-1">Pesquise e confira cada afirmação na fonte</h1>
+        <p class="lead">O relatório mostra de onde saiu cada frase. O que não tem fonte aparece marcado.</p>
+
+        <div class="home-grid">
+          <form id="research-form" novalidate>
+            <label for="question" class="field-label">Sua pergunta</label>
+            <textarea id="question" name="question" rows="3" maxlength="300" aria-describedby="question-hint"></textarea>
+            <p id="form-error" class="notice notice-danger" role="alert" hidden></p>
+            <p id="question-hint" class="hint">A pergunta é processada neste navegador e não é enviada a lugar nenhum.</p>
+
+            <h2 class="examples-title">Comece por um dos três temas do acervo</h2>
+            <ul class="examples">
+              <li><button type="button" class="example" data-example>Vale a pena instalar energia solar em casa?</button></li>
+              <li><button type="button" class="example" data-example>Qual é o impacto do Pix no pequeno varejo?</button></li>
+              <li><button type="button" class="example" data-example>O trabalho híbrido aumenta a produtividade das equipes?</button></li>
+            </ul>
+            <p class="hint">
+              Para ver as marcas de “sem fonte”, saia do acervo:
+              <button type="button" class="link" data-example>Qual é a melhor raça de cachorro para apartamento?</button>
+            </p>
+
+            <fieldset>
+              <legend class="field-label">Profundidade</legend>
+              <div class="rows">
+                <label class="depth">
+                  <input type="radio" name="depth" value="raso">
+                  <span><b>Rasa</b> <span class="muted">2 subperguntas, até 3 fontes em cada</span></span>
+                </label>
+                <label class="depth">
+                  <input type="radio" name="depth" value="medio" checked>
+                  <span><b>Média</b> <span class="muted">4 subperguntas, até 4 fontes em cada</span></span>
+                </label>
+                <label class="depth">
+                  <input type="radio" name="depth" value="profundo" disabled>
+                  <span><b>Profunda</b> <span class="muted">6 subperguntas, até 6 fontes em cada <span id="pro-only">(só no plano Pro)</span></span></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="actions">
+              <button type="submit" id="submit" class="button button-primary" aria-describedby="remaining">Pesquisar</button>
+              <p class="muted"><span id="remaining"></span> <a href="#planos" class="link">Ver planos</a></p>
+            </div>
+          </form>
+
+          <figure class="proof">
+            <figcaption>Como a conferência funciona</figcaption>
+            <p class="proof-label">No relatório</p>
+            <p class="proof-statement">O registro da venda por Pix é obrigatório no fechamento do caixa do pequeno varejo.</p>
+            <p class="proof-label">No documento</p>
+            <blockquote>
+              O prazo para devolver um Pix recebido em duplicidade é de 7 dias.
+              <mark>O registro da venda por Pix é obrigatório no fechamento do caixa do pequeno varejo.</mark>
+              O contrato com o banco deve informar a tarifa por Pix recebido.
+            </blockquote>
+            <p class="hint">Regra-modelo 27, Conselho de Normas-Modelo (fictício)</p>
+          </figure>
+        </div>
+      </section>
+
+      <section id="stage-progress" aria-labelledby="progress-title" hidden>
+        <h1 id="progress-title" tabindex="-1"></h1>
+        <p id="progress-status" class="lead" role="status"></p>
+        <div class="progress-track" aria-hidden="true"><div id="progress-fill" data-done="0"></div></div>
+        <ol id="progress-list" class="rows stages"></ol>
+      </section>
+
+      <article id="stage-report" hidden></article>
+    </div>
+
+    <!-- Planos -->
+    <section id="view-planos" data-view aria-labelledby="plans-title" hidden>
+      <h1 id="plans-title" tabindex="-1">Planos</h1>
+      <p id="plan-status" class="lead" role="status"></p>
+      <p class="muted narrow">Preços e limites são exemplos. Trocar de plano aqui é simulação: não cobra nada e não zera o contador.</p>
+
+      <table class="plans">
+        <caption class="sr-only">Comparação entre os planos Grátis e Pro</caption>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col">Grátis<small>Free</small></th>
+            <th scope="col">Pro</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Preço por mês</th><td class="price">R$&nbsp;0</td><td class="price">R$&nbsp;49</td></tr>
+          <tr><th scope="row">Pesquisas por mês</th><td>5</td><td>60</td></tr>
+          <tr><th scope="row">Rasa e média</th><td>Incluídas</td><td>Incluídas</td></tr>
+          <tr><th scope="row">Profunda</th><td class="muted">Não inclui</td><td>Incluída</td></tr>
+          <tr><th scope="row">Citações conferidas</th><td>Sempre</td><td>Sempre</td></tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td></td>
+            <td><button type="button" class="button button-secondary" data-plan="gratis">Simular Grátis</button></td>
+            <td><button type="button" class="button button-primary" data-plan="pro">Simular Pro</button></td>
+          </tr>
+        </tfoot>
+      </table>
+      <p><a href="#pesquisar" class="link">Voltar para a pesquisa</a></p>
+    </section>
+
+    <!-- Indique e Ganhe -->
+    <section id="view-indique" data-view aria-labelledby="referral-title" hidden>
+      <h1 id="referral-title" tabindex="-1">Indique e Ganhe</h1>
+      <p class="lead">Receba 20% vitalício sobre a receita líquida do que seus indicados pagarem. A comissão não tem prazo para acabar: vale enquanto o indicado pagar.</p>
+
+      <section aria-labelledby="simulator-title">
+        <h2 id="simulator-title">Simule sua comissão</h2>
+        <div class="simulator">
+          <form id="simulator">
+            <div class="slider">
+              <label for="referred">Indicados no plano Pro</label>
+              <span id="referred-value" class="slider-value" aria-hidden="true"></span>
+              <input type="range" id="referred" min="1" max="100" value="10">
+            </div>
+            <div class="slider">
+              <label for="months">Meses de assinatura</label>
+              <span id="months-value" class="slider-value" aria-hidden="true"></span>
+              <input type="range" id="months" min="1" max="60" value="12">
+            </div>
+            <p class="hint">Supõe que todos assinam o Pro a R$&nbsp;49 e ninguém cancela no período.</p>
+          </form>
+          <div class="result">
+            <p>Comissão por mês</p>
+            <p id="commission-month" class="result-number"></p>
+            <dl id="breakdown"></dl>
+          </div>
+        </div>
+        <p class="hint narrow">Receita líquida é o valor pago menos a taxa estimada de pagamento, de 0,99%. A taxa é um exemplo e ainda será ajustada conforme o meio de pagamento.</p>
+      </section>
+
+      <section aria-labelledby="referrals-title">
+        <h2 id="referrals-title">Exemplo de extrato</h2>
+        <p class="muted">Dados fictícios. Nenhum pagamento é feito.</p>
+        <table class="statement-table">
+          <caption class="sr-only">Comissão por indicado, com dados fictícios</caption>
+          <thead>
+            <tr><th scope="col">Indicado</th><th scope="col">Pagou</th><th scope="col">Líquido</th><th scope="col">Comissão</th></tr>
+          </thead>
+          <tbody id="referral-rows"></tbody>
+          <tfoot>
+            <tr><th scope="row" colspan="3">Total</th><td id="referral-total"></td></tr>
+          </tfoot>
+        </table>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="container">Lastro é um nome provisório. Este preview não usa IA nem busca na web: aplica regras fixas a 18 documentos fictícios. Nada fica salvo; recarregar a página zera o contador.</p>
+  </footer>
+
+  <dialog id="source-dialog" aria-labelledby="source-title">
+    <div class="drawer">
+      <header class="drawer-header">
+        <div>
+          <p class="badge">Documento fictício</p>
+          <h2 id="source-title"></h2>
+        </div>
+        <button type="button" id="source-close" class="button button-secondary">Fechar</button>
+      </header>
+      <div id="source-scroll" class="drawer-body" role="region" aria-label="Texto do documento" tabindex="0">
+        <p id="source-meta" class="muted"></p>
+        <p id="source-url" class="source-url muted"></p>
+        <p id="source-check" class="notice"></p>
+        <div id="source-content" class="document"></div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
